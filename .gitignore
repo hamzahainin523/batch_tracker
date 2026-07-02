@@ -1,0 +1,9 @@
+# Environment variables (contains DB credentials)
+.env
+
+# macOS
+.DS_Store
+
+# IDE
+.vscode/
+.idea/

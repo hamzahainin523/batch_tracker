@@ -24,20 +24,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             echo json_encode(['success' => true, 'message' => 'Login successful', 'user' => ['id' => $user['id'], 'name' => $user['name']]]);
         } else {
-            // Check for plain text test user from DB modification
-            if ($user && $password === $user['password']) {
-                $_SESSION['user_id'] = $user['id'];
-                $_SESSION['user_name'] = $user['name'];
-
-                echo json_encode(['success' => true, 'message' => 'Login successful', 'user' => ['id' => $user['id'], 'name' => $user['name']]]);
-            } else {
-                http_response_code(401);
-                echo json_encode(['error' => 'Invalid email or password']);
-            }
+            http_response_code(401);
+            echo json_encode(['error' => 'Invalid email or password']);
         }
     } catch (PDOException $e) {
         http_response_code(500);
-        echo json_encode(['error' => 'Login failed: ' . $e->getMessage()]);
+        echo json_encode(['error' => 'Login failed']);
     }
 } else {
     http_response_code(405);
